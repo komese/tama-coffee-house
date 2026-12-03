@@ -90,11 +90,7 @@ export default function AccountPage() {
             }
 
             // Fetch Replies
-            const tableMap: Record<string, string> = {
-                ja: 'messages', en: 'en_messages', 'zh-TW': 'zh_tw_messages', ko: 'ko_messages',
-                'pt-BR': 'pt_br_messages', de: 'de_messages', fr: 'fr_messages',
-                es: 'es_messages', it: 'it_messages', th: 'th_messages'
-            };
+            const tableMap: Record<string, string> = { ja: 'messages', en: 'en_messages' };
             const targetTable = tableMap[locale] || 'messages';
 
             const { data: myData } = await supabase.from(targetTable).select('id').eq('author_id', currentSession.user.id);
